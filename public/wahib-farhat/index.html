@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#d7e7f8" />
+  <meta name="theme-color" content="#d7e7f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#d7e7f8" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="description" content="Wahib Farhat &mdash; Mitgr&uuml;nder, Norscope" />
+  <title>Wahib Farhat &middot; Norscope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #0066cc;
+      --brand-rgb: 0, 102, 204;
+      --ink: #0c1a2e;
+      --muted: #5a6b7d;
+      --line: rgba(0, 102, 204, 0.16);
+      --surface: rgba(255, 255, 255, 0.88);
+      --white: #fff;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --mx: 50%;
+      --my: 42%;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      height: 100%;
+      height: -webkit-fill-available;
+      background-color: #d7e7f8;
+    }
+    body {
+      font-family: "Outfit", sans-serif;
+      color: var(--ink);
+      min-height: 100%;
+      min-height: 100svh;
+      min-height: 100dvh;
+      min-height: -webkit-fill-available;
+      display: grid;
+      place-items: center;
+      padding: max(1rem, env(safe-area-inset-top, 0px)) 1.1rem max(1.4rem, env(safe-area-inset-bottom, 0px));
+      overflow-x: hidden;
+      background-color: #d7e7f8;
+      background-image: linear-gradient(160deg, #d7e7f8 0%, #f4f8fc 45%, #e6eef8 100%);
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -30vh -10vw;
+      z-index: -1;
+      background-color: #d7e7f8;
+      pointer-events: none;
+    }
+    .ambient {
+      position: fixed;
+      inset: -40vh -20vw;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: linear-gradient(160deg, #d7e7f8 0%, #f4f8fc 45%, #e6eef8 100%);
+    }
+    .orb { position: absolute; border-radius: 50%; filter: blur(42px); opacity: 0.5; will-change: transform; }
+    .orb.a { width: 20rem; height: 20rem; left: -5rem; top: -3rem; background: rgba(var(--brand-rgb), 0.38); animation: drift-a 12s ease-in-out infinite alternate; }
+    .orb.b { width: 16rem; height: 16rem; right: -4rem; top: 38%; background: rgba(40, 150, 220, 0.3); animation: drift-b 15s ease-in-out infinite alternate; }
+    .orb.c { width: 22rem; height: 22rem; left: 18%; bottom: -7rem; background: rgba(var(--brand-rgb), 0.2); animation: drift-c 14s ease-in-out infinite alternate; }
+    @keyframes drift-a { to { transform: translate(14vw, 10vh) scale(1.12); } }
+    @keyframes drift-b { to { transform: translate(-12vw, -8vh) scale(1.18); } }
+    @keyframes drift-c { to { transform: translate(8vw, -12vh) scale(1.1); } }
+
+    .stage { position: relative; z-index: 1; width: min(100%, 24.5rem); animation: enter 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+    @keyframes enter { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+    @keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes kenburns { 0%,100% { transform: scale(1.04); } 50% { transform: scale(1.1) translate(-1%, 1%); } }
+    @keyframes pop { 0% { transform: scale(0.92); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
+    @keyframes pulse-once { 0%,100% { box-shadow: 0 10px 24px rgba(var(--brand-rgb), 0.28); } 50% { box-shadow: 0 12px 30px rgba(var(--brand-rgb), 0.42); } }
+
+    .brand { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; margin-bottom: 0.85rem; animation: fade-up 0.55s both; }
+    .brand a { display: inline-flex; line-height: 0; text-decoration: none; }
+    .brand a:active { transform: scale(0.96); }
+    .brand img { width: 7.25rem; height: auto; display: block; }
+    .hello { font-size: 0.78rem; font-weight: 500; color: var(--muted); letter-spacing: 0.03em; }
+
+    .hero-wrap {
+      position: relative; width: 100%;
+      max-width: min(100%, calc(min(50vh, 26rem) * 4 / 5));
+      margin-inline: auto; border-radius: 1.4rem; overflow: hidden;
+      -webkit-mask-image: -webkit-radial-gradient(white, black);
+      mask-image: radial-gradient(white, black);
+      transform: translateZ(0);
+      animation: fade-up 0.6s 0.08s both;
+      box-shadow: 0 20px 40px rgba(12, 26, 46, 0.14);
+    }
+    .hero {
+      position: relative; aspect-ratio: 4/5; max-height: min(50vh, 26rem); width: 100%;
+      border-radius: 1.4rem; overflow: hidden;
+      transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transform-style: preserve-3d; transition: transform 0.12s ease-out; touch-action: pan-y;
+    }
+    .hero img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
+      border-radius: 1.4rem; display: block; animation: kenburns 14s ease-in-out infinite;
+    }
+    .hero.is-tilting img { animation-play-state: paused; }
+    .hero-shine {
+      position: absolute; inset: 0; border-radius: inherit; z-index: 2; pointer-events: none; opacity: 0.65;
+      background: radial-gradient(circle 11rem at var(--mx) var(--my), rgba(255,255,255,0.28), transparent 55%);
+      mix-blend-mode: soft-light;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, transparent 44%, rgba(12,26,46,0.52) 74%, rgba(12,26,46,0.86) 100%);
+    }
+    .badge {
+      position: absolute; top: 0.85rem; right: 0.85rem; z-index: 3;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #fff; background: rgba(0,102,204,0.72); border: 1px solid rgba(255,255,255,0.28);
+      backdrop-filter: blur(10px); padding: 0.35rem 0.55rem; border-radius: 0.55rem;
+      animation: pop 0.5s 0.35s both;
+    }
+    .identity { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; z-index: 3; color: #fff; }
+    .identity h1 {
+      font-family: "Sora", sans-serif; font-size: clamp(1.5rem, 5.4vw, 1.8rem); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.12; text-shadow: 0 2px 14px rgba(0,0,0,0.35);
+    }
+    .identity .role { margin-top: 0.45rem; font-size: 0.9rem; font-weight: 500; line-height: 1.35; color: rgba(255,255,255,0.93); }
+    .identity .company {
+      margin-top: 0.55rem; display: inline-block; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: #e7f0fb;
+      padding: 0.3rem 0.55rem; border-radius: 0.45rem; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(0,102,204,0.32); backdrop-filter: blur(8px);
+    }
+
+    .actions { margin-top: 1.4rem; display: grid; gap: 0.7rem; animation: fade-up 0.6s 0.18s both; }
+    .btn {
+      position: relative; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-height: 3.15rem; padding: 0.75rem 1rem; border-radius: 0.95rem; text-decoration: none;
+      font-size: 0.95rem; font-weight: 600; overflow: hidden; isolation: isolate; border: none; cursor: pointer;
+      font-family: inherit; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(120deg, #0066cc, #1a7ae0, #0066cc); background-size: 200% 100%;
+      color: #fff; box-shadow: 0 10px 24px rgba(var(--brand-rgb), 0.28); animation: pulse-once 1.8s 0.7s ease 1;
+    }
+    .btn-primary.saved { background: #0f7a4a; animation: pop 0.4s ease; box-shadow: 0 10px 24px rgba(15,122,74,0.28); }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    .btn-ghost {
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+      backdrop-filter: blur(10px); flex-direction: column; gap: 0.35rem; min-height: 4.35rem; font-size: 0.8rem;
+    }
+    .btn-ghost .icon { width: 1.45rem; height: 1.45rem; stroke-width: 2.25; }
+    .btn-ghost:active { background: #fff; border-color: rgba(var(--brand-rgb), 0.38); }
+    .chips { margin-top: 1.15rem; display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; animation: fade-up 0.6s 0.28s both; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.85rem; border-radius: 999px;
+      text-decoration: none; font-size: 0.82rem; font-weight: 600; color: var(--ink);
+      background: rgba(255,255,255,0.8); border: 1px solid var(--line); backdrop-filter: blur(8px);
+    }
+    .chip:active { transform: scale(0.96); background: #fff; }
+    .chip svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+
+    .demo-backdrop {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(12, 26, 46, 0.45);
+      backdrop-filter: blur(6px);
+      display: grid; place-items: center;
+      padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom));
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+    }
+    .demo-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    body.demo-open .stage,
+    body.demo-open .ambient {
+      pointer-events: none !important;
+    }
+
+
+    .demo-sheet {
+      position: relative; z-index: 1;
+      width: min(100%, 24.5rem);
+      max-height: min(90dvh, 38rem);
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #fff;
+      border-radius: 1.35rem;
+      padding: 1.25rem 1.2rem 1.3rem;
+      box-shadow: 0 24px 48px rgba(12, 26, 46, 0.22);
+      transform: translateY(18px); transition: transform 0.22s ease;
+    }
+    .demo-backdrop.open .demo-sheet { transform: none; }
+    .demo-sheet h2 {
+      font-family: "Sora", sans-serif; font-size: 1.12rem; font-weight: 800;
+      letter-spacing: -0.02em; color: var(--ink); margin-bottom: 0.35rem;
+    }
+    .demo-sheet .demo-lead {
+      font-size: 0.8rem; color: var(--muted); line-height: 1.45; margin-bottom: 1.15rem;
+    }
+    .demo-fields { display: grid; gap: 0.85rem; }
+    .demo-field { min-width: 0; }
+    .demo-field label {
+      display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted);
+      margin-bottom: 0.35rem; letter-spacing: 0.02em;
+    }
+    .demo-field input,
+    .demo-field textarea {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 3rem;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid rgba(0, 102, 204, 0.18);
+      border-radius: 0.85rem;
+      font: inherit;
+      font-size: 16px; /* prevents iOS focus zoom */
+      color: var(--ink);
+      background: #f4f8fc;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      box-sizing: border-box;
+    }
+    .demo-field textarea {
+      min-height: 4.5rem;
+      resize: vertical;
+      line-height: 1.4;
+    }
+    .demo-field input[type="date"],
+    .demo-field input[type="time"] {
+      min-height: 3.1rem;
+      line-height: 1.2;
+    }
+    .demo-field input:focus,
+    .demo-field textarea:focus {
+      border-color: rgba(var(--brand-rgb), 0.55);
+      box-shadow: 0 0 0 3px rgba(var(--brand-rgb), 0.12);
+      background: #fff;
+    }
+    .demo-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+    @media (min-width: 380px) {
+      .demo-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0.75rem;
+      }
+    }
+    .demo-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 0.7rem;
+      margin-top: 0.35rem;
+      padding-top: 0.25rem;
+    }
+    .demo-actions .btn { min-height: 3rem; font-size: 0.9rem; border-radius: 0.9rem; }
+    .demo-cancel { background: #eef3f9; color: var(--ink); border: 1px solid rgba(0,102,204,0.1); }
+    .demo-error {
+      display: none; margin-top: 0.55rem; font-size: 0.72rem; color: #b42318; text-align: center;
+    }
+    .demo-error.show { display: block; }
+
+    .demo-success {
+      display: none; margin-top: 0.55rem; font-size: 0.78rem; color: #0f7a4a;
+      text-align: center; font-weight: 600; line-height: 1.35;
+    }
+    .demo-success.show { display: block; }
+    .demo-actions .btn[disabled] { opacity: 0.65; pointer-events: none; }
+
+
+    .confetti { position: fixed; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; z-index: 20; animation: confetti-fall 1s ease-out forwards; }
+    @keyframes confetti-fall { to { transform: translate(var(--dx), var(--dy)) rotate(240deg); opacity: 0; } }
+    .ripple { position: fixed; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; pointer-events: none; z-index: 0; background: rgba(var(--brand-rgb), 0.22); transform: scale(0); animation: ripple-out 0.8s ease-out forwards; }
+    @keyframes ripple-out { to { transform: scale(26); opacity: 0; } }
+    .icon { width: 1.15rem; height: 1.15rem; flex-shrink: 0; display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .hero { transform: none !important; }
+      .orb, .ripple, .confetti { animation: none !important; }
+      .ripple, .confetti { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+  <main class="stage">
+    <div class="brand">
+      <a href="https://www.norscope.com/" rel="noopener noreferrer" aria-label="Norscope Website">
+        <img src="/wahib-farhat/assets/norscope-logo.png" alt="Norscope" width="346" height="163" />
+      </a>
+      <p class="hello">Sch&ouml;n, Sie kennenzulernen</p>
+    </div>
+
+    <div class="hero-wrap">
+      <section class="hero" id="hero" aria-label="Profilfoto">
+        <img src="/wahib-farhat/assets/wahib.png" alt="Wahib Farhat" width="800" height="1000" draggable="false" />
+        <div class="hero-shine" aria-hidden="true"></div>
+        <span class="badge">Offline AR</span>
+        <div class="identity">
+          <h1>Wahib Farhat</h1>
+          <p class="role">Mitgr&uuml;nder<br />KI und Systemarchitektur</p>
+          <p class="company">Norscope</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" id="saveBtn" href="/wahib-farhat/wahib-farhat.vcf" download="Wahib-Farhat.vcf">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="btn-label">Kontakt speichern</span>
+      </a>
+
+      <div class="btn-row">
+        <a class="btn btn-ghost" href="tel:+4915223706641"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>Anrufen</a>
+        <a class="btn btn-ghost" href="mailto:contact@norscope.com"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/><path d="m22 6-10 7L2 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>E-Mail</a>
+        <button class="btn btn-ghost" id="shareBtn" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="2.25"/><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="2.25"/><circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="2.25"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/></svg>Teilen</button>
+        <button class="btn btn-ghost" id="demoBtn" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2.25"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Demo buchen</button>
+      </div>
+</div>
+
+    <nav class="chips" aria-label="Links">
+      <a class="chip" href="https://www.linkedin.com/in/wahib-farhat-13841677" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 8.5A2 2 0 1 1 6.5 4.5 2 2 0 0 1 6.5 8.5ZM4.75 10.25h3.5V20h-3.5V10.25ZM10.5 10.25h3.35v1.33h.05c.47-.89 1.61-1.83 3.31-1.83 3.54 0 4.19 2.33 4.19 5.36V20h-3.5v-4.72c0-1.13-.02-2.58-1.57-2.58-1.57 0-1.81 1.23-1.81 2.5V20h-3.5V10.25Z"/></svg>
+        LinkedIn
+      </a>
+      <a class="chip" href="https://www.norscope.com/" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.25"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z" stroke="currentColor" stroke-width="2.25"/></svg>
+        Website
+      </a>
+    </nav>
+</main>
+
+  <div class="demo-backdrop" id="demoModal" hidden>
+    <div class="demo-sheet" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+      <h2 id="demoTitle">Demo buchen</h2>
+      <p class="demo-lead">Wunschtermin w&auml;hlen &ndash; wir melden uns.</p>
+      <form id="demoForm" class="demo-fields" novalidate>
+        <div class="demo-row">
+          <div class="demo-field">
+            <label for="demoDate">Datum</label>
+            <input id="demoDate" name="date" type="date" required />
+          </div>
+          <div class="demo-field">
+            <label for="demoTime">Uhrzeit</label>
+            <input id="demoTime" name="time" type="time" required />
+          </div>
+        </div>
+        <div class="demo-field">
+          <label for="demoName">Ihr Name</label>
+          <input id="demoName" name="name" type="text" autocomplete="name" required placeholder="Vor- und Nachname" />
+        </div>
+        <div class="demo-field">
+          <label for="demoEmail">E-Mail</label>
+          <input id="demoEmail" name="email" type="email" autocomplete="email" required placeholder="name@firma.de" inputmode="email" />
+        </div>
+        <div class="demo-field">
+          <label for="demoPhone">Telefon <span style="font-weight:500;opacity:0.75">(optional)</span></label>
+          <input id="demoPhone" name="phone" type="tel" autocomplete="tel" placeholder="+49 …" inputmode="tel" />
+        </div>
+        <div class="demo-field">
+          <label for="demoMessage">Nachricht <span style="font-weight:500;opacity:0.75">(optional)</span></label>
+          <textarea id="demoMessage" name="message" rows="3" placeholder="Kurz Ihr Interesse oder Unternehmen"></textarea>
+        </div>
+        <input type="checkbox" name="botcheck" id="demoBot" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+        <p class="demo-error" id="demoError" role="alert">Bitte alle Pflichtfelder ausf&uuml;llen.</p>
+        <p class="demo-success" id="demoSuccess" hidden>Anfrage gesendet. Norscope meldet sich bei Ihnen.</p>
+        <div class="demo-actions">
+          <button type="button" class="btn demo-cancel" id="demoCancel">Abbrechen</button>
+          <button type="submit" class="btn btn-primary" id="demoSubmit"><span class="demo-submit-label">Anfrage senden</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const hero = document.getElementById('hero');
+      const saveBtn = document.getElementById('saveBtn');
+      const shareBtn = document.getElementById('shareBtn');
+      const label = saveBtn?.querySelector('.btn-label');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fine = window.matchMedia('(pointer: fine)').matches;
+
+      const burst = (x, y) => {
+        if (reduce) return;
+        const colors = ['#0066cc', '#1a7ae0', '#7eb6f0', '#0c1a2e', '#fff'];
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement('span');
+          el.className = 'confetti';
+          const a = (Math.PI * 2 * i) / 16, d = 55 + Math.random() * 70;
+          el.style.left = x + 'px'; el.style.top = y + 'px';
+          el.style.background = colors[i % colors.length];
+          el.style.setProperty('--dx', Math.cos(a) * d + 'px');
+          el.style.setProperty('--dy', Math.sin(a) * d + 'px');
+          document.body.appendChild(el);
+          el.addEventListener('animationend', () => el.remove());
+        }
+      };
+
+      window.addEventListener('pointerdown', (e) => {
+        const el = document.createElement('span');
+        el.className = 'ripple';
+        el.style.left = e.clientX + 'px'; el.style.top = e.clientY + 'px';
+        document.body.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+      }, { passive: true });
+
+      if (hero && !reduce) {
+        const reset = () => {
+          hero.classList.remove('is-tilting');
+          root.style.setProperty('--tilt-x', '0deg');
+          root.style.setProperty('--tilt-y', '0deg');
+        };
+        const tilt = (e) => {
+          const r = hero.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          hero.classList.add('is-tilting');
+          root.style.setProperty('--tilt-y', ((px - 0.5) * 10).toFixed(2) + 'deg');
+          root.style.setProperty('--tilt-x', ((0.5 - py) * 8).toFixed(2) + 'deg');
+          root.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          root.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        };
+        hero.addEventListener('pointermove', tilt);
+        hero.addEventListener('pointerleave', reset);
+        hero.addEventListener('pointerup', reset);
+      }
+
+      const enableGyro = () => {
+        if (reduce || fine) return;
+        window.addEventListener('deviceorientation', (e) => {
+          const nx = Math.max(-1, Math.min(1, (e.gamma ?? 0) / 35));
+          const ny = Math.max(-1, Math.min(1, ((e.beta ?? 0) - 45) / 35));
+          root.style.setProperty('--mx', (50 + nx * 26) + '%');
+          root.style.setProperty('--my', (42 + ny * 20) + '%');
+          root.style.setProperty('--tilt-y', (nx * 7).toFixed(2) + 'deg');
+          root.style.setProperty('--tilt-x', (-ny * 5).toFixed(2) + 'deg');
+        });
+      };
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        const ask = async () => {
+          try { if (await DeviceOrientationEvent.requestPermission() === 'granted') enableGyro(); } catch (_) {}
+          window.removeEventListener('pointerdown', ask);
+        };
+        window.addEventListener('pointerdown', ask, { once: true });
+      } else enableGyro();
+
+      if (saveBtn && label) {
+        saveBtn.addEventListener('click', () => {
+          const r = saveBtn.getBoundingClientRect();
+          burst(r.left + r.width / 2, r.top + r.height / 2);
+          saveBtn.classList.add('saved');
+          label.textContent = 'Gespeichert';
+          if (navigator.vibrate) navigator.vibrate([10, 40, 10]);
+          setTimeout(() => { saveBtn.classList.remove('saved'); label.textContent = 'Kontakt speichern'; }, 2200);
+        });
+      }
+
+      if (shareBtn) {
+        const textNode = [...shareBtn.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+        shareBtn.addEventListener('click', async () => {
+          try {
+            if (navigator.share) {
+              await navigator.share({ title: 'Wahib Farhat · Norscope', text: 'Visitenkarte von Wahib Farhat, Norscope', url: location.href });
+            } else {
+              await navigator.clipboard.writeText(location.href);
+              if (textNode) { const old = textNode.textContent; textNode.textContent = ' Kopiert'; setTimeout(() => { textNode.textContent = old; }, 1500); }
+            }
+          } catch (_) {}
+        });
+      }
+
+
+      const demoBtn = document.getElementById('demoBtn');
+      const demoModal = document.getElementById('demoModal');
+      const demoForm = document.getElementById('demoForm');
+      const demoCancel = document.getElementById('demoCancel');
+      const demoError = document.getElementById('demoError');
+      const demoDate = document.getElementById('demoDate');
+      const demoTime = document.getElementById('demoTime');
+
+      const openDemo = () => {
+        const demoModal = document.getElementById('demoModal');
+        const demoError = document.getElementById('demoError');
+        const demoDate = document.getElementById('demoDate');
+        const demoTime = document.getElementById('demoTime');
+        if (!demoModal) return;
+        demoModal.hidden = false;
+        document.body.classList.add('demo-open');
+        requestAnimationFrame(() => demoModal.classList.add('open'));
+        demoError?.classList.remove('show');
+        if (demoError) demoError.textContent = 'Bitte alle Pflichtfelder ausfüllen.';
+        document.getElementById('demoSuccess')?.classList.remove('show');
+        const ds = document.getElementById('demoSuccess'); if (ds) ds.hidden = true;
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        if (demoDate) {
+          demoDate.min = yyyy + '-' + mm + '-' + dd;
+          demoDate.value = '';
+        }
+        if (demoTime) demoTime.value = '';
+        setTimeout(() => demoDate?.focus(), 220);
+      };
+
+      const closeDemo = () => {
+        const demoModal = document.getElementById('demoModal');
+        if (!demoModal) return;
+        demoModal.classList.remove('open');
+        document.body.classList.remove('demo-open');
+        setTimeout(() => { demoModal.hidden = true; }, 220);
+      };
+
+      if (demoBtn) {
+        demoBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          openDemo();
+        });
+      }
+      demoCancel?.addEventListener('click', closeDemo);
+      demoModal?.addEventListener('click', (e) => { if (e.target === demoModal) closeDemo(); });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && demoModal && !demoModal.hidden) closeDemo();
+      });
+
+
+
+      demoForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const demoError = document.getElementById('demoError');
+        const demoSuccess = document.getElementById('demoSuccess');
+        const demoDate = document.getElementById('demoDate');
+        const demoTime = document.getElementById('demoTime');
+        const demoSubmit = document.getElementById('demoSubmit');
+        const submitLabel = demoSubmit?.querySelector('.demo-submit-label');
+        const date = demoDate?.value || '';
+        const time = demoTime?.value || '';
+        const name = (document.getElementById('demoName')?.value || '').trim();
+        const email = (document.getElementById('demoEmail')?.value || '').trim();
+        const phone = (document.getElementById('demoPhone')?.value || '').trim();
+        const message = (document.getElementById('demoMessage')?.value || '').trim();
+        const bot = document.getElementById('demoBot');
+
+        demoSuccess?.classList.remove('show');
+        if (demoSuccess) demoSuccess.hidden = true;
+        if (demoError) {
+          demoError.classList.remove('show');
+          demoError.textContent = 'Bitte alle Pflichtfelder ausfüllen.';
+        }
+
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (!date || !time || !name || !emailOk || (bot && bot.checked)) {
+          if (demoError) {
+            demoError.textContent = !emailOk && email
+              ? 'Bitte eine gültige E-Mail-Adresse eingeben.'
+              : 'Bitte alle Pflichtfelder ausfüllen.';
+            demoError.classList.add('show');
+          }
+          return;
+        }
+
+        let whenLabel = date + ' ' + time;
+        try {
+          const d = new Date(date + 'T' + time);
+          whenLabel = d.toLocaleString('de-DE', {
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+            hour: '2-digit', minute: '2-digit'
+          });
+        } catch (_) {}
+
+        if (demoSubmit) demoSubmit.disabled = true;
+        if (submitLabel) submitLabel.textContent = 'Senden…';
+
+        const subject = 'Demo-Anfrage - Wahib Farhat - ' + whenLabel;
+        const details =
+          'Neue Demo-Anfrage fuer Wahib Farhat.' + String.fromCharCode(10) +
+          'Wunschtermin: ' + whenLabel + String.fromCharCode(10) +
+          'Name: ' + name + String.fromCharCode(10) +
+          'E-Mail: ' + email + String.fromCharCode(10) +
+          'Telefon: ' + (phone || '-') + String.fromCharCode(10) +
+          'Nachricht: ' + (message || '-') + String.fromCharCode(10) +
+          'Seite: ' + location.href;
+
+        const payloadWeb3 = {
+          access_key: 'a0c7aed0-52ce-462e-92f1-edaf91787f9e',
+          subject: subject,
+          from_name: name,
+          email: email,
+          replyto: email,
+          person: 'Wahib Farhat',
+          wunschtermin: whenLabel,
+          datum: date,
+          uhrzeit: time,
+          name: name,
+          telefon: phone || '-',
+          nachricht: message || '(keine)',
+          quelle: location.href,
+          message: details
+        };
+
+        const payloadFormSubmit = {
+          _subject: subject,
+          _template: 'table',
+          _captcha: 'false',
+          _replyto: email,
+          name: name,
+          email: email,
+          telefon: phone || '-',
+          person: 'Wahib Farhat',
+          wunschtermin: whenLabel,
+          datum: date,
+          uhrzeit: time,
+          nachricht: message || '(keine)',
+          quelle: location.href,
+          message: details
+        };
+
+        try {
+          const [web3Res, formRes] = await Promise.all([
+            fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(payloadWeb3)
+            }).then(async (r) => ({ ok: r.ok, data: await r.json().catch(() => ({})) })).catch(() => ({ ok: false, data: {} })),
+            fetch('https://formsubmit.co/ajax/contact@norscope.com', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(payloadFormSubmit)
+            }).then(async (r) => ({ ok: r.ok, data: await r.json().catch(() => ({})) })).catch(() => ({ ok: false, data: {} }))
+          ]);
+
+          const web3Ok = !!(web3Res.ok && web3Res.data && web3Res.data.success !== false && web3Res.data.success !== 'false');
+          const formOk = !!(formRes.ok && formRes.data && String(formRes.data.success) !== 'false');
+          const formPending = !!(formRes.data && /activat/i.test(String(formRes.data.message || '')));
+
+          if (!web3Ok && !formOk && !formPending) {
+            throw new Error((web3Res.data && web3Res.data.message) || (formRes.data && formRes.data.message) || 'Senden fehlgeschlagen');
+          }
+
+          if (demoSuccess) {
+            demoSuccess.hidden = false;
+            demoSuccess.classList.add('show');
+            demoSuccess.textContent = formPending && !web3Ok
+              ? 'Fast fertig: Bitte den Aktivierungslink in der E-Mail an contact@norscope.com oeffnen (einmalig).'
+              : 'Anfrage gesendet. Norscope meldet sich bei Ihnen.';
+          }
+          demoForm?.reset();
+          if (navigator.vibrate) navigator.vibrate([12, 40, 12]);
+          setTimeout(() => closeDemo(), formPending && !web3Ok ? 3200 : 1600);
+        } catch (err) {
+          if (demoError) {
+            demoError.textContent = 'Senden fehlgeschlagen. Bitte erneut versuchen oder contact@norscope.com schreiben.';
+            demoError.classList.add('show');
+          }
+        } finally {
+          if (demoSubmit) demoSubmit.disabled = false;
+          if (submitLabel) submitLabel.textContent = 'Anfrage senden';
+        }
+      });
+
+
+
+    })();
+  </script>
+
+
+</body>
+</html>
