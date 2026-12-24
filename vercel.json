@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/Wahib", "destination": "/wahib/index.html" },
+    { "source": "/Wahib/", "destination": "/wahib/index.html" },
+    { "source": "/WAHIB", "destination": "/wahib/index.html" },
+    { "source": "/WAHIB/", "destination": "/wahib/index.html" },
+    { "source": "/Wahib/:path*", "destination": "/wahib/:path*" },
+    { "source": "/WAHIB/:path*", "destination": "/wahib/:path*" }
+  ]
+}
